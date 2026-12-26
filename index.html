@@ -3,33 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eren Güner | Microsoft Intune & Cloud Security</title>
-  <meta name="description" content="Microsoft Intune Zero to Hero: Saha odaklı mimari, Entra ID, Defender XDR ve endpoint yönetimi runbook serisi." />
+  <title>Eren Güner — Kişisel Blog</title>
+  <meta name="description" content="Eren Güner'in kişisel bloğu: Microsoft Intune & Cloud Security yazıları, lab notları, müzik ve günlük düşünceler." />
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #121826;
-      --surface-2: #182235;
-      --text: #e6edf7;
+      --bg: #0c1017;
+      --surface: #131924;
+      --surface-2: #192232;
+      --text: #e8eef7;
       --muted: #9aa7bd;
       --border: rgba(255, 255, 255, 0.09);
       --accent: #38bdf8;
       --accent-2: #818cf8;
       --ok: #34d399;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
     [data-theme="light"] {
-      --bg: #f6f8fc;
+      --bg: #f6f8fb;
       --surface: #ffffff;
-      --surface-2: #eef3fa;
+      --surface-2: #eef2f7;
       --text: #0f172a;
       --muted: #475569;
       --border: rgba(15, 23, 42, 0.1);
       --accent: #0284c7;
       --accent-2: #4f46e5;
       --ok: #059669;
-      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,352 +35,354 @@
     body {
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       background:
-        radial-gradient(900px 450px at 15% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
-        radial-gradient(700px 420px at 85% 0%, rgba(129, 140, 248, 0.14), transparent 55%),
+        radial-gradient(850px 420px at 12% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(680px 380px at 88% 0%, rgba(129, 140, 248, 0.12), transparent 55%),
         var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
     }
 
-    .container {
-      max-width: 1040px;
+    .wrap {
+      max-width: 980px;
       margin: 0 auto;
-      padding: 28px 20px 72px;
+      padding: 26px 20px 68px;
     }
 
     header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 24px;
+      gap: 14px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: var(--text);
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+    .mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       display: grid;
       place-items: center;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #07101d;
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #06101b;
-      border: none;
-    }
-
-    .hero {
-      padding: 56px 0 40px;
-      display: grid;
-      gap: 20px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.35rem);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      max-width: 18ch;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1.08rem;
-      max-width: 62ch;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 6px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin: 26px 0 48px;
-    }
-
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
-    }
-
-    .stat span {
-      color: var(--muted);
+      font-weight: 800;
       font-size: 0.88rem;
     }
 
-    .section-head {
+    nav {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
 
-    .section-head h2 {
-      font-size: 1.45rem;
-      letter-spacing: -0.02em;
-    }
-
-    .section-head span {
+    .nav-btn, .theme-btn {
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 9px;
       font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover, .theme-btn:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .nav-btn.active {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .theme-btn {
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .intro {
+      padding: 44px 0 28px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .intro h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 22ch;
+    }
+
+    .intro p {
+      color: var(--muted);
+      max-width: 64ch;
+      font-size: 1.02rem;
+    }
+
+    .panel {
+      display: none;
+      animation: fade 0.18s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 14px;
+      margin-top: 16px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       text-decoration: none;
       color: var(--text);
-      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .card:hover {
       border-color: var(--accent);
-      transform: translateY(-2px);
     }
 
-    .card-top {
+    .meta {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
-    .badge {
-      padding: 3px 9px;
-      border-radius: 999px;
+    .tag {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tag.ok { color: var(--ok); }
+
+    .prose {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .prose h2 {
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .prose p, .prose li {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .prose ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      text-decoration: none;
+      color: var(--text);
       background: var(--surface-2);
       border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: var(--accent);
     }
 
-    .badge.ready {
-      color: var(--ok);
-    }
-
-    .card h3 {
-      font-size: 1.08rem;
-      letter-spacing: -0.01em;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    .chip:hover { border-color: var(--accent); }
 
     footer {
-      margin-top: 60px;
-      padding-top: 24px;
+      margin-top: 56px;
+      padding-top: 20px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header>
-      <a class="brand" href="/">
-        <span class="brand-mark">EG</span>
+      <a class="brand" href="#yazilar" data-tab="yazilar">
+        <span class="mark">EG</span>
         <span>erenguner.com</span>
       </a>
-      <div class="nav-actions">
-        <button class="btn" id="themeToggle" type="button">Tema Değiştir</button>
-        <a class="btn btn-primary" href="#seri">Zero to Hero Serisi</a>
-      </div>
+      <nav aria-label="Ana menü">
+        <button class="nav-btn active" data-tab="yazilar" type="button">Yazılar</button>
+        <button class="nav-btn" data-tab="hakkimda" type="button">Hakkımda</button>
+        <button class="nav-btn" data-tab="notlar" type="button">Notlar &amp; Lab</button>
+        <button class="nav-btn" data-tab="muzik" type="button">Müzik &amp; Günlük</button>
+        <button class="nav-btn" data-tab="iletisim" type="button">İletişim</button>
+        <button class="theme-btn" id="themeToggle" type="button">Tema</button>
+      </nav>
     </header>
 
-    <section class="hero">
-      <div class="pill">
-        <span class="dot"></span>
-        Microsoft Cloud Security • Endpoint Management • Runbook Arşivi
-      </div>
-      <h1>Saha odaklı Intune &amp; Cloud Security notları.</h1>
+    <section class="intro">
+      <h1>Bulut güvenliği, saha notları ve arada kalan şeyler.</h1>
       <p>
-        Kurumsal tenant mimarisi, Entra ID kimlik bütünlüğü, Autopilot kurulumları,
-        Defender XDR entegrasyonu ve Purview veri güvenliği üzerine doğrudan uygulanabilir rehberler.
+        Burası benim kişisel defterim. Microsoft Intune ve cloud security runbook'larının yanında
+        evdeki lab denemelerini, klarnet/makam notlarını ve aklımda kalan kısa fikirleri burada topluyorum.
       </p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="intune-bolum-1.html">1. Bölümü Oku: Mimari ve Hazırlık</a>
-        <a class="btn" href="https://github.com" target="_blank" rel="noopener">GitHub Repo</a>
-      </div>
     </section>
 
-    <section class="stats">
-      <div class="stat">
-        <strong>10 Bölüm</strong>
-        <span>Zero to Hero müfredatı</span>
-      </div>
-      <div class="stat">
-        <strong>Runbook Format</strong>
-        <span>Gerçek saha senaryoları &amp; kontrol listeleri</span>
-      </div>
-      <div class="stat">
-        <strong>$0 Altyapı</strong>
-        <span>GitHub + Cloudflare Workers/Pages</span>
-      </div>
-    </section>
-
-    <section id="seri">
-      <div class="section-head">
-        <h2>Microsoft Intune: Zero to Hero</h2>
-        <span>Canonical Kütüphane</span>
-      </div>
+    <!-- YAZILAR -->
+    <section class="panel active" id="tab-yazilar">
       <div class="grid">
         <a class="card" href="intune-bolum-1.html">
-          <div class="card-top"><span>Bölüm 01</span><span class="badge ready">Hazır</span></div>
+          <div class="meta"><span>Intune Zero to Hero · 01</span><span class="tag ok">Hazır</span></div>
           <h3>Mimari, Lisanslama ve Tenant Hazırlığı</h3>
-          <p>MDM authority, lisans matrisi, CNAME/DNS doğrulamaları ve kurumsal geçiş öncesi kontrol listesi.</p>
+          <p>Sahaya çıkmadan önce MDM authority, DNS/CNAME kontrolü ve geçiş öncesi checklist.</p>
         </a>
         <div class="card">
-          <div class="card-top"><span>Bölüm 02</span><span class="badge">Yakında</span></div>
+          <div class="meta"><span>Intune Zero to Hero · 02</span><span class="tag">Taslak</span></div>
           <h3>Entra ID &amp; Kimlik Temelleri</h3>
-          <p>Gruplar, dinamik kurallar, roller ve cihaz kayıt politikalarıyla sağlam kimlik katmanı.</p>
+          <p>Dinamik gruplar, roller ve cihaz kayıt politikalarının sade kurgusu.</p>
         </div>
         <div class="card">
-          <div class="card-top"><span>Bölüm 03</span><span class="badge">Yakında</span></div>
+          <div class="meta"><span>Intune Zero to Hero · 03</span><span class="tag">Taslak</span></div>
           <h3>Windows Autopilot &amp; Enrollment</h3>
-          <p>OOBE profilleri, ESP ayarları, donanım hash yönetimi ve sıfırdan cihaz teslimi.</p>
+          <p>OOBE, ESP ve saha tesliminde en sık karşılaşılan takılmalar.</p>
         </div>
         <div class="card">
-          <div class="card-top"><span>Bölüm 04</span><span class="badge">Yakında</span></div>
-          <h3>Configuration Profiles &amp; Settings Catalog</h3>
-          <p>Katmanlı politika tasarımı, çakışma yönetimi ve saha dostu adlandırma standardı.</p>
+          <div class="meta"><span>Intune Zero to Hero · 04–10</span><span class="tag">Planlandı</span></div>
+          <h3>Politika, Win32, Update Rings &amp; Defender XDR</h3>
+          <p>Serinin devamında katmanlı yapılandırma, uyumluluk, otomasyon ve hibrit geçiş.</p>
         </div>
-        <div class="card">
-          <div class="card-top"><span>Bölüm 05</span><span class="badge">Yakında</span></div>
-          <h3>Uygulama Dağıtımı &amp; Win32 Paketleme</h3>
-          <p>IntuneWinAppUtil, detection rule tuzakları, güncelleme stratejileri ve Company Portal.</p>
-        </div>
-        <div class="card">
-          <div class="card-top"><span>Bölüm 06</span><span class="badge">Yakında</span></div>
-          <h3>Update Rings &amp; Driver Yönetimi</h3>
-          <p>Feature/Quality halkaları, Feature Update politikaları ve kesintisiz yama takvimi.</p>
-        </div>
-        <div class="card">
-          <div class="card-top"><span>Bölüm 07</span><span class="badge">Yakında</span></div>
-          <h3>Compliance &amp; Conditional Access</h3>
-          <p>Uyumluluk kuralları, BitLocker/Defender sinyalleri ve zero-trust erişim kapıları.</p>
-        </div>
-        <div class="card">
-          <div class="card-top"><span>Bölüm 08</span><span class="badge">Yakında</span></div>
-          <h3>Endpoint Security &amp; Defender XDR</h3>
-          <p>ASR kuralları, saldırı yüzeyi daraltma, EDR onboarding ve olay müdahale akışı.</p>
-        </div>
-        <div class="card">
-          <div class="card-top"><span>Bölüm 09</span><span class="badge">Yakında</span></div>
-          <h3>Remediation Scripts &amp; Otomasyon</h3>
-          <p>Proaktif PowerShell düzeltme scriptleri, raporlama ve tekrarlayan biletleri sıfırlama.</p>
-        </div>
-        <div class="card">
-          <div class="card-top"><span>Bölüm 10</span><span class="badge">Yakında</span></div>
-          <h3>Hibrit Geçiş, Raporlama &amp; Operasyon</h3>
-          <p>Co-management, SCCM'den ayrışma, denetim hazırlığı ve sürdürülebilir SLA modeli.</p>
+      </div>
+    </section>
+
+    <!-- HAKKIMDA -->
+    <section class="panel" id="tab-hakkimda">
+      <div class="prose">
+        <h2>Hakkımda</h2>
+        <p>
+          Microsoft bulut güvenliği, kimlik ve uç nokta yönetimi alanında çalışan bir mühendisim.
+          Büyük ölçekli ortamlarda teorik diyagramlardan çok, sahada gerçekten çalışan ve
+          bakımı kolay mimariler kurmayı seviyorum.
+        </p>
+        <ul>
+          <li>Odak: Intune, Entra ID, Defender XDR, Purview ve hibrit altyapılar.</li>
+          <li>Yaklaşım: Her yazının sonunda kopyalanabilir bir kontrol listesi veya karar notu.</li>
+          <li>Kişisel taraf: Klarnet, Türk sanat müziği/arabesk makamları ve ortak üretim.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- NOTLAR & LAB -->
+    <section class="panel" id="tab-notlar">
+      <div class="prose">
+        <h2>Notlar &amp; Lab</h2>
+        <p>
+          Uzun makale olmaya aday olmayan ama ileride lazım olacak kısa kayıtlar:
+        </p>
+        <ul>
+          <li><strong>DNS &amp; Proxy:</strong> Cloudflare geçişinde Microsoft 365 CNAME kayıtlarında proxy davranışını kontrol et.</li>
+          <li><strong>Statik Yayın:</strong> GitHub + Cloudflare Workers/Pages ile sıfır maliyetli kişisel arşiv.</li>
+          <li><strong>Yerel &amp; Bulut Prototipler:</strong> Küçük otomasyonlar ve araç denemeleri.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MÜZİK & GÜNLÜK -->
+    <section class="panel" id="tab-muzik">
+      <div class="prose">
+        <h2>Müzik &amp; Günlük</h2>
+        <p>
+          Teknik ekranların karşısından kalkınca en iyi denge müzikte. Klarnetle kısa girişler,
+          koma yoğunluğu daha dengeli makam çalışmaları ve paylaşılan hikâyeler için ayrı bir köşe.
+        </p>
+        <p>Yakında burada seçili kayıt bağlantıları ve kısa dinleme notları yer alacak.</p>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section class="panel" id="tab-iletisim">
+      <div class="prose">
+        <h2>İletişim</h2>
+        <p>
+          Yazılarla ilgili düzeltme, saha sorusu veya iş birliği için aşağıdaki kanallardan ulaşabilirsin.
+        </p>
+        <div class="links">
+          <a class="chip" href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="chip" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+          <a class="chip" href="mailto:eren@erenguner.com">E-posta</a>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>© <span id="year"></span> Eren Güner — erenguner.com</span>
-      <span>LinkedIn &amp; Teknik Topluluklar için canonical kaynak</span>
+      <span>© <span id="year"></span> Eren Güner</span>
+      <span>erenguner.com</span>
     </footer>
   </div>
 
   <script>
+    const buttons = document.querySelectorAll("[data-tab]");
+    const panels = document.querySelectorAll(".panel");
     const root = document.documentElement;
-    const toggle = document.getElementById("themeToggle");
-    const saved = localStorage.getItem("eg-theme");
-    if (saved) root.setAttribute("data-theme", saved);
+    const themeToggle = document.getElementById("themeToggle");
 
-    toggle.addEventListener("click", () => {
+    function openTab(name) {
+      buttons.forEach(b => b.classList.toggle("active", b.tagName === "BUTTON" && b.dataset.tab === name));
+      panels.forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        if (btn.tagName === "A") e.preventDefault();
+        openTab(btn.dataset.tab);
+      });
+    });
+
+    const savedTheme = localStorage.getItem("eg-theme");
+    if (savedTheme) root.setAttribute("data-theme", savedTheme);
+
+    themeToggle.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       localStorage.setItem("eg-theme", next);
