@@ -12,7 +12,7 @@
       --surface-2: #192232;
       --text: #e8eef7;
       --muted: #9aa7bd;
-      --border: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.1);
       --accent: #38bdf8;
       --accent-2: #818cf8;
       --ok: #34d399;
@@ -24,7 +24,7 @@
       --surface-2: #eef2f7;
       --text: #0f172a;
       --muted: #475569;
-      --border: rgba(15, 23, 42, 0.1);
+      --border: rgba(15, 23, 42, 0.12);
       --accent: #0284c7;
       --accent-2: #4f46e5;
       --ok: #059669;
@@ -117,13 +117,13 @@
     }
 
     .intro {
-      padding: 44px 0 28px;
+      padding: 40px 0 24px;
       display: grid;
-      gap: 14px;
+      gap: 12px;
     }
 
     .intro h1 {
-      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
       line-height: 1.15;
       letter-spacing: -0.03em;
       max-width: 22ch;
@@ -135,14 +135,8 @@
       font-size: 1.02rem;
     }
 
-    .panel {
-      display: none;
-      animation: fade 0.18s ease;
-    }
-
-    .panel.active {
-      display: block;
-    }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fade 0.18s ease; }
 
     @keyframes fade {
       from { opacity: 0; transform: translateY(4px); }
@@ -153,7 +147,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 14px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .card {
@@ -164,12 +158,15 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      text-decoration: none;
       color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
     .card:hover {
       border-color: var(--accent);
+      transform: translateY(-1px);
     }
 
     .meta {
@@ -177,13 +174,10 @@
       justify-content: space-between;
       font-size: 0.78rem;
       color: var(--muted);
+      width: 100%;
     }
 
-    .tag {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
+    .tag { color: var(--accent); font-weight: 600; }
     .tag.ok { color: var(--ok); }
 
     .prose {
@@ -193,26 +187,14 @@
       padding: 24px;
       display: grid;
       gap: 14px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
-    .prose h2, .prose h3 {
-      letter-spacing: -0.02em;
-    }
-
+    .prose h2, .prose h3 { letter-spacing: -0.02em; }
     .prose h2 { font-size: 1.3rem; }
     .prose h3 { font-size: 1.05rem; margin-top: 4px; }
-
-    .prose p, .prose li {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .prose ul {
-      padding-left: 18px;
-      display: grid;
-      gap: 8px;
-    }
+    .prose p, .prose li { color: var(--muted); font-size: 0.96rem; }
+    .prose ul { padding-left: 18px; display: grid; gap: 8px; }
 
     .script-card {
       background: var(--surface);
@@ -225,7 +207,7 @@
 
     .script-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
     }
@@ -234,11 +216,12 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .copy-btn:hover { border-color: var(--accent); }
@@ -273,6 +256,18 @@
     }
 
     .chip:hover { border-color: var(--accent); }
+
+    .reader {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: none;
+      gap: 12px;
+    }
+
+    .reader.open { display: grid; }
 
     footer {
       margin-top: 56px;
@@ -312,8 +307,214 @@
       </p>
     </section>
 
-    <!-- YAZILAR -->
     <section class="panel active" id="tab-yazilar">
       <div class="grid">
-        <a class="card" href="intune-bolum-1.html">
-          <div class="meta"><span>Intune Zero to Hero · 01</span><span class="
+        <button class="card" type="button" data-article="bolum1">
+          <div class="meta"><span>Intune Zero to Hero · 01</span><span class="tag ok">Hazır</span></div>
+          <h3>Mimari, Lisanslama ve Tenant Hazırlığı</h3>
+          <p>Sahaya çıkmadan önce MDM authority, DNS/CNAME kontrolü ve geçiş öncesi checklist.</p>
+        </button>
+        <div class="card">
+          <div class="meta"><span>Intune Zero to Hero · 02</span><span class="tag">Taslak</span></div>
+          <h3>Entra ID &amp; Kimlik Temelleri</h3>
+          <p>Dinamik gruplar, roller ve cihaz kayıt politikalarının sade kurgusu.</p>
+        </div>
+        <div class="card">
+          <div class="meta"><span>Intune Zero to Hero · 03</span><span class="tag">Taslak</span></div>
+          <h3>Windows Autopilot &amp; Enrollment</h3>
+          <p>OOBE, ESP ve saha tesliminde en sık karşılaşılan takılmalar.</p>
+        </div>
+        <div class="card">
+          <div class="meta"><span>Intune Zero to Hero · 04–10</span><span class="tag">Planlandı</span></div>
+          <h3>Politika, Win32, Update Rings &amp; Defender XDR</h3>
+          <p>Serinin devamında katmanlı yapılandırma, uyumluluk, otomasyon ve hibrit geçiş.</p>
+        </div>
+      </div>
+
+      <article class="reader" id="articleReader">
+        <div class="script-head">
+          <div>
+            <div class="meta"><span class="tag ok">Intune Zero to Hero · Bölüm 01</span></div>
+            <h2>Mimari, Lisanslama ve Tenant Hazırlığı</h2>
+          </div>
+          <button class="copy-btn" type="button" id="closeReader">Kapat</button>
+        </div>
+        <p>
+          Sahaya çıkmadan önce MDM authority değerinin Microsoft Intune olarak doğrulandığından,
+          <code>enterpriseenrollment</code> ve <code>enterpriseregistration</code> CNAME kayıtlarının
+          doğru çözümlendiğinden ve pilot kullanıcı grubunun lisans atamalarının tamamlandığından emin ol.
+        </p>
+      </article>
+    </section>
+
+    <section class="panel" id="tab-hakkimda">
+      <div class="prose">
+        <h2>Hakkımda</h2>
+        <p>
+          20 yılı aşkın BT tecrübesiyle helpdesk ve sistem yönetiminden kurumsal bulut güvenliği
+          mimarisine uzanan bir mühendisim. İstanbul merkezli olarak Türkiye ve Orta Doğu genelindeki
+          kurumsal müşteriler için Microsoft 365 E5 Security, hibrit kimlik, uç nokta yönetimi ve
+          geçiş projelerinde uçtan uca mimari tasarım, ekip liderliği ve MCT kapsamında teknik eğitimler verdim.
+        </p>
+        <p>
+          Sahadaki en büyük avantajımın "tüm katmanı bilmek" olduğuna inanıyorum: geçmişte Windows Server,
+          Active Directory, SCCM/SCOM, Exchange (on-prem &amp; hybrid), sanallaştırma (Hyper-V, VMware),
+          VoIP/call center ve SQL tabanlı ERP sistemlerinde çalışmış olmam; bugün Zero Trust ve bulut
+          güvenliği kararlarını çok daha gerçekçi almamı sağlıyor.
+        </p>
+        <h3>Odak Alanları</h3>
+        <ul>
+          <li><strong>Microsoft 365 E5 Security:</strong> Entra ID P2 (Conditional Access, Identity Protection), Intune, Defender (Endpoint, XDR, O365, Cloud Apps, Identity) ve Purview (DLP, Sensitivity Labels, Insider Risk Management).</li>
+          <li><strong>Zero Trust &amp; Hibrit Kimlik:</strong> Entra Private Access, Global Secure Access, çok lokasyonlu dizin mimarileri ve 1.000+ posta kutuluk Exchange Hybrid geçişleri.</li>
+          <li><strong>On-Prem Altyapı &amp; Geçişler:</strong> Active Directory (AD, DNS, GPO), SCCM/MECM (dağıtım, yama, co-management hazırlığı) ve Exchange On-Premises yönetimi.</li>
+          <li><strong>Değerlendirme &amp; Sıkılaştırma:</strong> E5 güvenlik değerlendirmeleri, AD sağlık kontrolleri, öncelikli aksiyon yol haritaları ve proje/iş sonlarında uygulamalı teknik eğitimler.</li>
+          <li><strong>Microsoft Partnerlik Süreçleri:</strong> Çözüm/uzmanlık gereksinimlerine dönük teknik hazırlık, müşteri demo ve PoC kurguları, mimari doğrulama ve teslim adımları; ayrıca Partner Center dokümantasyonu, müşteri kanıtı/referans dosyaları, sertifikasyon-rol eşleşmeleri ve denetim/uyum takibi.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-scriptler">
+      <div class="grid">
+        <article class="script-card">
+          <div class="script-head">
+            <div>
+              <div class="meta"><span class="tag">PowerShell · Intune</span></div>
+              <h3>MDM / Enrollment Durum Kontrolü</h3>
+            </div>
+            <button class="copy-btn" type="button" data-copy="dsregcmd /status&#10;Get-ComputerInfo | Select-Object CsName, OsName, WindowsVersion">Kopyala</button>
+          </div>
+          <pre><code>dsregcmd /status
+Get-ComputerInfo | Select-Object CsName, OsName, WindowsVersion</code></pre>
+        </article>
+
+        <article class="script-card">
+          <div class="script-head">
+            <div>
+              <div class="meta"><span class="tag">PowerShell · AD &amp; DNS</span></div>
+              <h3>Hızlı Domain Controller Sağlık Kontrolü</h3>
+            </div>
+            <button class="copy-btn" type="button" data-copy="dcdiag /q /c /v&#10;repadmin /replsummary">Kopyala</button>
+          </div>
+          <pre><code>dcdiag /q /c /v
+repadmin /replsummary</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-muzik">
+      <div class="prose">
+        <h2>Müzik &amp; Günlük</h2>
+        <p>
+          Teknik ekranların karşısından kalkınca en iyi denge müzikte. Klarnetle kısa girişler,
+          koma yoğunluğu daha dengeli makam çalışmaları ve paylaşılan hikâyeler için ayrı bir köşe.
+        </p>
+        <p>Yakında burada seçili kayıt bağlantıları ve kısa dinleme notları yer alacak.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-iletisim">
+      <div class="prose">
+        <h2>İletişim</h2>
+        <p>
+          Yazılarla ilgili düzeltme, saha sorusu veya iş birliği için aşağıdaki kanallardan ulaşabilirsin.
+        </p>
+        <div class="links">
+          <a class="chip" href="https://www.linkedin.com/in/eren-g%C3%BCner-a3820957" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="chip" href="https://github.com/erenguner87" target="_blank" rel="noopener">GitHub</a>
+          <a class="chip" href="mailto:erenguner@erenguner.com">erenguner@erenguner.com</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© <span id="year"></span> Eren Güner</span>
+      <span>erenguner.com</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const validTabs = ["yazilar", "hakkimda", "scriptler", "muzik", "iletisim"];
+      const navButtons = Array.from(document.querySelectorAll("nav .nav-btn[data-tab]"));
+      const brandLink = document.querySelector(".brand[data-tab]");
+      const panels = Array.from(document.querySelectorAll(".panel"));
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+
+      function readStorage(key) {
+        try { return window.localStorage.getItem(key); } catch (_) { return null; }
+      }
+      function writeStorage(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (_) {}
+      }
+
+      function openTab(name, updateHash) {
+        const target = validTabs.includes(name) ? name : "yazilar";
+        panels.forEach((p) => p.classList.toggle("active", p.id === "tab-" + target));
+        navButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
+        if (updateHash) {
+          try { history.replaceState(null, "", "#" + target); } catch (_) { location.hash = target; }
+        }
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", () => openTab(btn.dataset.tab, true));
+      });
+
+      if (brandLink) {
+        brandLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          openTab("yazilar", true);
+        });
+      }
+
+      window.addEventListener("hashchange", () => {
+        openTab(location.hash.replace(/^#/, ""), false);
+      });
+
+      const reader = document.getElementById("articleReader");
+      const openArticleBtn = document.querySelector("[data-article='bolum1']");
+      const closeReaderBtn = document.getElementById("closeReader");
+      if (openArticleBtn && reader) {
+        openArticleBtn.addEventListener("click", () => reader.classList.add("open"));
+      }
+      if (closeReaderBtn && reader) {
+        closeReaderBtn.addEventListener("click", () => reader.classList.remove("open"));
+      }
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.dataset.copy || "";
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            }
+          } catch (_) {}
+          const prev = btn.textContent;
+          btn.textContent = "Kopyalandı";
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        });
+      });
+
+      const savedTheme = readStorage("eg-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        root.setAttribute("data-theme", savedTheme);
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          writeStorage("eg-theme", next);
+        });
+      }
+
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const initialHash = location.hash.replace(/^#/, "");
+      openTab(initialHash || "yazilar", false);
+    })();
+  </script>
+</body>
+</html>
