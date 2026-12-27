@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intune Zero to Hero · Bölüm 01 — Eren Güner</title>
+  <meta name="description" content="Mimari, lisanslama ve tenant hazırlığı: MDM authority, lisans gerçekleri, DNS/proxy ve hibrit geçiş öncesi kontrol listesi." />
+  <style>
+    :root {
+      --bg: #0c1017;
+      --surface: #131924;
+      --surface-2: #192232;
+      --text: #e8eef7;
+      --muted: #9aa7bd;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --ok: #059669;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(850px 420px at 12% -10%, rgba(56, 189, 248, 0.15), transparent 60%),
+        radial-gradient(680px 380px at 88% 0%, rgba(129, 140, 248, 0.13), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
+    }
+
+    header {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--surface) 86%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101b;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.75rem; color: var(--muted); }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .link-btn, .util-btn {
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .link-btn:hover, .util-btn:hover { border-color: var(--accent); }
+
+    article {
+      margin-top: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .kicker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    p strong, li strong { color: var(--text); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    ul {
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .callout {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .next-box {
+      margin-top: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      article { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html#yazilar">
+        <span class="mark">EG</span>
+        <span class="brand-meta">
+          <span class="brand-name">erenguner.com</span>
+          <span class="brand-sub">Cloud Security · MCT</span>
+        </span>
+      </a>
+      <div class="actions">
+        <a class="link-btn" href="index.html#yazilar">← Yazılara Dön</a>
+        <button class="util-btn" id="themeToggle" type="button">Tema</button>
+      </div>
+    </header>
+
+    <article>
+      <div class="kicker">
+        <span class="badge">Intune Zero to Hero · Bölüm 01</span>
+        <span>·</span>
+        <span>Mimari, Lisanslama ve Tenant Hazırlığı</span>
+      </div>
+
+      <h1>Intune Zero to Hero — Bölüm 01: Mimari, Lisanslama ve Tenant Hazırlığı</h1>
+
+      <p>
+        Gerçekleştirdiğim projelerde hep aynı tabloyla karşılaşıyorum. Kimse "MDM authority" ya da "DNS kaydı"
+        gibi teknik detaylar yüzünden projeyi yavaşlatmak istemiyor. Ama tam da bu ikisi es geçildiğinde ilk haftanın
+        yarısı son kullanıcı sorunları ve hata ayıklamakla geçiyor. Özellikle 10–15 yıldır Active Directory, SCCM ve
+        Exchange on-prem yöneten ekiplerde doğal bir refleks var: <em>tenant'ı açalım, birkaç politika basalım,
+        cihazları içeri alalım.</em> Oysa geçişin ne kadar sorunsuz olacağını, ilk cihazı kaydetmeden önce verdiğin
+        kararlar belirliyor.
+      </p>
+
+      <p>
+        Bu serinin ilk yazısında Intune Zero to Hero yolculuğuna girmeden önce tenant tarafında bakman gereken
+        temelleri ele almaya çalıştım. Keyifli okumalar.
+      </p>
+
+      <h2>1. MDM Authority Nedir ve Neden Bakmalısın?</h2>
+      <p>
+        <strong>MDM authority</strong> (Mobil Cihaz Yönetimi Yetkilisi) basitçe şu sorunun cevabıdır:
+        <em>Bu tenant'taki cihazları yönetecek asıl sistem hangisi?</em> Microsoft 365 tarafında bu yetki
+        <strong>Microsoft Intune</strong> olmalıdır.
+      </p>
+      <p>
+        Eski tenant'larda veya farklı kurumlardan ya da eski MDM çözümlerinden devralınan ortamlarda bu ayar bazen boş
+        kalabiliyor ya da eski bir yapılandırmanın izini taşıyor. Yeni tenant'larda çoğu zaman otomatik gelir ama yine
+        de ilk gün kontrol etmekte fayda var.
+      </p>
+      <p>
+        Bir de SCCM/MECM tarafı var. Ortamda hâlâ çalışan bir SCCM altyapısı varsa cihazları bir anda mevcut MDM
+        çözümünden Intune'a atmak yerine önce <strong>co-management</strong> ile sınırlarını netleştirmek lazım. Hangi
+        yükün (uygulama, yama, uyumluluk, uç nokta güvenliği) ne zaman Intune'a kayacağını baştan yazmazsan, aynı
+        cihaza iki yerden politika basılıp çakışma çıkması kaçınılmaz oluyor.
+      </p>
+
+      <h2>2. Lisanslama: "E5 Var, Her Şey Çalışır" Neden Yetmiyor?</h2>
+      <p>
+        Sahada en sık duyduğum cümle bu. Lisans konusu kağıt üzerinde net değilse, pilot kullanıcıyı gruba eklediğin
+        an bazı sürprizlerle karşılaşabilirsin.
+      </p>
+      <p>Kafada en çok karışan üç başlığı şöyle ayırabilirsin:</p>
+      <ul>
+        <li>
+          <strong>Cihaz yönetimi (MDM):</strong> Cihazın Intune'a kaydedilmesi, politika alması ve temel kuralların
+          uygulanması için kullanıcıya uygun Intune lisansı gerekir. Lisanssız kullanıcıda kayıt ya takılır ya da
+          beklediğin yönetim adımları yarım kalır.
+        </li>
+        <li>
+          <strong>Kimlik ve erişim kuralları:</strong> Dinamik gruplar, gelişmiş kimlik korumaları veya Conditional
+          Access senaryolarında kimlik lisans katmanı devreye girer. <em>"Cihaz kayıtlı ama erişim neden olmadı?"</em>
+          sorularının çoğu buradan çıkar.
+        </li>
+        <li>
+          <strong>Güvenlik ve görünürlük:</strong> Defender, XDR ve Purview tarafında lisanslar eksik ya da tutarsız
+          atandığında bazı makineler hiç onboard olmuyor. Sonuç olarak bir ekibin cihazları güvenlik ekranına düşüp
+          log üretirken diğer makineler tamamen kör nokta kalıyor. Operasyon sırasında <em>"bu makine neden
+          Defender'da yok?"</em> diye uğraşmak istemiyorsan, pilot başlamadan önce lisansın gerçekten hangi kullanıcı ve
+          cihazları kapsadığını netleştirmek gerekiyor.
+        </li>
+      </ul>
+      <div class="callout">
+        <strong>Sahadaki pratik kural:</strong> Pilot grubu açarken önce lisansı ata; acele edip hemen cihaz kaydetmeye
+        çalışmamak gerekir. Atamanın oturması için biraz zaman tanı, sonra tek bir test cihazıyla dene.
+      </div>
+
+      <h2>3. DNS ve Proxy Katmanı: Neyi Bozuyor?</h2>
+      <p>
+        Cihazlar kuruma ya da buluta ilk kez bağlanırken arka planda kayıt ve yönlendirme adreslerine gider. Alan
+        adını bir DNS sağlayıcının proxy veya trafik yönlendirme katmanından geçiriyorsan, kayıtla ilgili adresleri de
+        bu katmana sokmak ilk kurulumda işleri karıştırabilir.
+      </p>
+      <p>
+        Özellikle Intune kayıt akışında kullanılan <code>enterpriseenrollment</code> ve
+        <code>enterpriseregistration</code> gibi adreslerde araya giren gereksiz proxy veya yönlendirme, kullanıcının
+        ilk ekranda <em>"tenant bulunamadı"</em>, sertifika uyuşmazlığı ya da yarım kalan kayıt gibi hatalarla
+        karşılaşmasına yol açabilir.
+      </p>
+      <p>Bakman gerekenler çok karmaşık değil:</p>
+      <ul>
+        <li>Alan adı doğrulaması tenant'ta tamam mı?</li>
+        <li>Kayıt CNAME'leri gerçekten beklenen Microsoft uçlarına çıkıyor mu?</li>
+      </ul>
+      <p>
+        Testi de tek bir PC'den yapıp bırakma. Kurumsal güvenlik duvarı, proxy veya yerel DNS önbelleği sorunun
+        nedeni olabilir; mümkünse farklı bir ağdan (örneğin mobil hotspot) da kontrol et.
+      </p>
+
+      <h2>4. Hibrit Geçiş Öncesi İçerideki Dağınıklığı Topla</h2>
+      <p>
+        Yıllardır birikmiş Active Directory ve Exchange on-prem ortamlarında Intune'a geçişin en zor kısmı çoğu zaman
+        bulut değil, içerideki eski kayıtlardan kaynaklı oluyor.
+      </p>
+      <ul>
+        <li>Yıllardır açılmayan bilgisayar hesapları ve çakışan UPN'ler,</li>
+        <li>Dizin senkronizasyonunda sessizce hata veren objeler,</li>
+        <li>Eski GPO'larla yeni Intune politikalarının aynı ayarı farklı yönlerde zorlaması.</li>
+      </ul>
+      <p>
+        Ben ilk haftada sıfırdan onlarca politika yazmak yerine mevcut GPO listesini önüme alıp üçe ayırıyorum:
+        <strong>aynen kalacaklar</strong>, <strong>Intune'a taşınacaklar</strong>, <strong>kapatılacaklar veya
+        silinecekler</strong>.
+      </p>
+
+      <h2>5. İlk Cihazı Almadan Önce Kısa Kontrol Listesi</h2>
+      <ul>
+        <li>Tenant'ta MDM authority Microsoft Intune olarak doğrulandı.</li>
+        <li>Pilot kullanıcı ve cihaz gruplarının isim standardı çıkarıldı.</li>
+        <li>Pilot gruba lisans atamaları yapıldı ve kontrol edildi.</li>
+        <li>DNS ve CNAME kayıtları hem iç ağdan hem farklı bir ağdan test edildi.</li>
+        <li>Mevcut GPO'lardan çakışma çıkaracaklar listelendi.</li>
+        <li>Sorun anında pilot ve test işlemlerini durdurma ve geri alma (rollback) adımı hazırlandı.</li>
+      </ul>
+
+      <div class="next-box">
+        <strong>Bir Sonraki Yazı</strong>
+        <p>
+          İkinci bölümde <strong>Entra ID &amp; Kimlik Temelleri</strong>ne geçeceğiz: dinamik gruplar, yönetici
+          rolleri ve cihaz kayıt politikalarını sahada en az ticket üretecek şekilde nasıl kurguladığımı bu seride
+          ele alacağım.
+        </p>
+      </div>
+    </article>
+
+    <footer>
+      <span>© <span id="year"></span> Eren Güner</span>
+      <span><a href="index.html#yazilar" style="color: inherit; text-decoration: none;">erenguner.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+
+      function readStorage(key) {
+        try { return window.localStorage.getItem(key); } catch (_) { return null; }
+      }
+      function writeStorage(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (_) {}
+      }
+
+      const savedTheme = readStorage("eg-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        root.setAttribute("data-theme", savedTheme);
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          writeStorage("eg-theme", next);
+        });
+      }
+
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
