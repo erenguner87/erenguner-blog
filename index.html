@@ -190,6 +190,10 @@
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
+    a.card {
+      text-decoration: none;
+    }
+
     .card:hover {
       border-color: var(--accent);
       transform: translateY(-1px);
@@ -283,18 +287,6 @@
 
     .chip:hover { border-color: var(--accent); }
 
-    .reader {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      display: none;
-      gap: 12px;
-    }
-
-    .reader.open { display: grid; }
-
     footer {
       margin-top: 56px;
       padding-top: 20px;
@@ -328,8 +320,8 @@
     </header>
 
     <section class="intro">
-      <h1>Bulut güvenliği, saha notları ve runbook arşivi.</h1>
-      <p>
+      <h1 id="heroTitle">Bulut güvenliği, saha notları ve runbook arşivi.</h1>
+      <p id="heroDesc">
         Burası benim kişisel defterim. Microsoft Intune ve cloud security runbook'larının yanında
         sahada doğrudan işe yarayan kopyalanabilir scriptleri burada topluyorum.
       </p>
@@ -337,11 +329,11 @@
 
     <section class="panel active" id="tab-yazilar">
       <div class="grid">
-        <button class="card" type="button" data-article="bolum1">
+        <a class="card" href="intune-bolum-1.html">
           <div class="meta"><span>Intune Zero to Hero · 01</span><span class="tag ok">Hazır</span></div>
           <h3>Mimari, Lisanslama ve Tenant Hazırlığı</h3>
           <p>Sahaya çıkmadan önce MDM authority, DNS/CNAME kontrolü ve geçiş öncesi checklist.</p>
-        </button>
+        </a>
         <div class="card">
           <div class="meta"><span>Intune Zero to Hero · 02</span><span class="tag">Taslak</span></div>
           <h3>Entra ID &amp; Kimlik Temelleri</h3>
@@ -358,21 +350,6 @@
           <p>Serinin devamında katmanlı yapılandırma, uyumluluk, otomasyon ve hibrit geçiş.</p>
         </div>
       </div>
-
-      <article class="reader" id="articleReader">
-        <div class="script-head">
-          <div>
-            <div class="meta"><span class="tag ok">Intune Zero to Hero · 01</span></div>
-            <h2>Mimari, Lisanslama ve Tenant Hazırlığı</h2>
-          </div>
-          <button class="copy-btn" type="button" id="closeReader">Kapat</button>
-        </div>
-        <p>
-          Sahaya çıkmadan önce MDM authority değerinin Microsoft Intune olarak doğrulandığından,
-          enterpriseenrollment ve enterpriseregistration CNAME kayıtlarının doğru çözümlendiğinden ve
-          pilot kullanıcı grubunun lisans atamalarının tamamlandığından emin ol.
-        </p>
-      </article>
     </section>
 
     <section class="panel" id="tab-hakkimda">
@@ -458,6 +435,28 @@ repadmin /replsummary</code></pre>
       const root = document.documentElement;
       const themeToggle = document.getElementById("themeToggle");
 
+      const heroCopy = {
+        yazilar: {
+          title: "Bulut güvenliği, saha notları ve runbook arşivi.",
+          desc: "Burası benim kişisel defterim. Microsoft Intune ve cloud security runbook'larının yanında sahada doğrudan işe yarayan kopyalanabilir scriptleri burada topluyorum."
+        },
+        hakkimda: {
+          title: "20+ yıllık saha tecrübesi ve uçtan uca mimari.",
+          desc: "On-prem sistem yönetiminden Microsoft 365 E5 Security, Zero Trust ve partnerlik süreçlerine uzanan yolculuğum."
+        },
+        scriptler: {
+          title: "Kopyala, çalıştır, doğrula.",
+          desc: "Günlük operasyon, Active Directory sağlık kontrolü ve Intune sorun giderme için doğrudan kullanılabilir PowerShell komutları."
+        },
+        iletisim: {
+          title: "Bir soru, düzeltme ya da iş birliği için.",
+          desc: "Yazılarla ilgili geri bildirimlerin, teknik soruların veya proje görüşmelerin için aşağıdaki kanallardan ulaşabilirsin."
+        }
+      };
+
+      const heroTitleEl = document.getElementById("heroTitle");
+      const heroDescEl = document.getElementById("heroDesc");
+
       function readStorage(key) {
         try { return window.localStorage.getItem(key); } catch (_) { return null; }
       }
@@ -469,6 +468,10 @@ repadmin /replsummary</code></pre>
         const target = validTabs.includes(name) ? name : "yazilar";
         panels.forEach((p) => p.classList.toggle("active", p.id === "tab-" + target));
         navButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
+        if (heroCopy[target] && heroTitleEl && heroDescEl) {
+          heroTitleEl.textContent = heroCopy[target].title;
+          heroDescEl.textContent = heroCopy[target].desc;
+        }
         if (updateHash) {
           try { history.replaceState(null, "", "#" + target); } catch (_) { location.hash = target; }
         }
@@ -488,16 +491,6 @@ repadmin /replsummary</code></pre>
       window.addEventListener("hashchange", () => {
         openTab(location.hash.replace(/^#/, ""), false);
       });
-
-      const reader = document.getElementById("articleReader");
-      const openArticleBtn = document.querySelector("[data-article='bolum1']");
-      const closeReaderBtn = document.getElementById("closeReader");
-      if (openArticleBtn && reader) {
-        openArticleBtn.addEventListener("click", () => reader.classList.add("open"));
-      }
-      if (closeReaderBtn && reader) {
-        closeReaderBtn.addEventListener("click", () => reader.classList.remove("open"));
-      }
 
       document.querySelectorAll("[data-copy]").forEach((btn) => {
         btn.addEventListener("click", async () => {
