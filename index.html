@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eren Güner — Kişisel Blog</title>
-  <meta name="description" content="Eren Güner'in kişisel bloğu: Microsoft Intune & Cloud Security yazıları, PowerShell/KQL scriptleri, müzik ve günlük düşünceler." />
+  <meta name="description" content="Eren Güner'in kişisel bloğu: Microsoft Intune & Cloud Security yazıları ve PowerShell scriptleri." />
   <style>
     :root {
       --bg: #0c1017;
@@ -35,8 +35,8 @@
     body {
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       background:
-        radial-gradient(850px 420px at 12% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
-        radial-gradient(680px 380px at 88% 0%, rgba(129, 140, 248, 0.12), transparent 55%),
+        radial-gradient(850px 420px at 12% -10%, rgba(56, 189, 248, 0.15), transparent 60%),
+        radial-gradient(680px 380px at 88% 0%, rgba(129, 140, 248, 0.13), transparent 55%),
         var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -44,41 +44,66 @@
     }
 
     .wrap {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 26px 20px 68px;
+      padding: 24px 20px 68px;
     }
 
     header {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--surface) 86%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 700;
-      letter-spacing: -0.02em;
     }
 
     .mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #06101b;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
+      letter-spacing: -0.03em;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.25);
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     nav {
@@ -88,36 +113,37 @@
       gap: 6px;
     }
 
-    .nav-btn, .theme-btn {
+    .nav-btn, .util-btn {
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 9px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .nav-btn:hover, .theme-btn:hover {
+    .nav-btn:hover, .util-btn:hover {
       color: var(--text);
-      background: var(--surface);
+      background: var(--surface-2);
     }
 
     .nav-btn.active {
       color: var(--text);
-      background: var(--surface);
+      background: var(--surface-2);
       border-color: var(--border);
     }
 
-    .theme-btn {
+    .util-btn {
       border-color: var(--border);
       color: var(--text);
+      background: var(--surface);
     }
 
     .intro {
-      padding: 40px 0 24px;
+      padding: 42px 0 24px;
       display: grid;
       gap: 12px;
     }
@@ -126,12 +152,12 @@
       font-size: clamp(1.9rem, 4vw, 2.8rem);
       line-height: 1.15;
       letter-spacing: -0.03em;
-      max-width: 22ch;
+      max-width: 23ch;
     }
 
     .intro p {
       color: var(--muted);
-      max-width: 64ch;
+      max-width: 66ch;
       font-size: 1.02rem;
     }
 
@@ -287,23 +313,25 @@
     <header>
       <a class="brand" href="#yazilar" data-tab="yazilar">
         <span class="mark">EG</span>
-        <span>erenguner.com</span>
+        <span class="brand-meta">
+          <span class="brand-name">erenguner.com</span>
+          <span class="brand-sub">Cloud Security · MCT</span>
+        </span>
       </a>
       <nav aria-label="Ana menü">
         <button class="nav-btn active" data-tab="yazilar" type="button">Yazılar</button>
         <button class="nav-btn" data-tab="hakkimda" type="button">Hakkımda</button>
         <button class="nav-btn" data-tab="scriptler" type="button">Scriptler</button>
-        <button class="nav-btn" data-tab="muzik" type="button">Müzik &amp; Günlük</button>
         <button class="nav-btn" data-tab="iletisim" type="button">İletişim</button>
-        <button class="theme-btn" id="themeToggle" type="button">Tema</button>
+        <button class="util-btn" id="themeToggle" type="button">Tema</button>
       </nav>
     </header>
 
     <section class="intro">
-      <h1>Bulut güvenliği, saha notları ve arada kalan şeyler.</h1>
+      <h1>Bulut güvenliği, saha notları ve runbook arşivi.</h1>
       <p>
         Burası benim kişisel defterim. Microsoft Intune ve cloud security runbook'larının yanında
-        kopyalanabilir scriptleri, klarnet/makam notlarını ve kısa fikirleri burada topluyorum.
+        sahada doğrudan işe yarayan kopyalanabilir scriptleri burada topluyorum.
       </p>
     </section>
 
@@ -334,15 +362,15 @@
       <article class="reader" id="articleReader">
         <div class="script-head">
           <div>
-            <div class="meta"><span class="tag ok">Intune Zero to Hero · Bölüm 01</span></div>
+            <div class="meta"><span class="tag ok">Intune Zero to Hero · 01</span></div>
             <h2>Mimari, Lisanslama ve Tenant Hazırlığı</h2>
           </div>
           <button class="copy-btn" type="button" id="closeReader">Kapat</button>
         </div>
         <p>
           Sahaya çıkmadan önce MDM authority değerinin Microsoft Intune olarak doğrulandığından,
-          <code>enterpriseenrollment</code> ve <code>enterpriseregistration</code> CNAME kayıtlarının
-          doğru çözümlendiğinden ve pilot kullanıcı grubunun lisans atamalarının tamamlandığından emin ol.
+          enterpriseenrollment ve enterpriseregistration CNAME kayıtlarının doğru çözümlendiğinden ve
+          pilot kullanıcı grubunun lisans atamalarının tamamlandığından emin ol.
         </p>
       </article>
     </section>
@@ -401,17 +429,6 @@ repadmin /replsummary</code></pre>
       </div>
     </section>
 
-    <section class="panel" id="tab-muzik">
-      <div class="prose">
-        <h2>Müzik &amp; Günlük</h2>
-        <p>
-          Teknik ekranların karşısından kalkınca en iyi denge müzikte. Klarnetle kısa girişler,
-          koma yoğunluğu daha dengeli makam çalışmaları ve paylaşılan hikâyeler için ayrı bir köşe.
-        </p>
-        <p>Yakında burada seçili kayıt bağlantıları ve kısa dinleme notları yer alacak.</p>
-      </div>
-    </section>
-
     <section class="panel" id="tab-iletisim">
       <div class="prose">
         <h2>İletişim</h2>
@@ -434,7 +451,7 @@ repadmin /replsummary</code></pre>
 
   <script>
     (function () {
-      const validTabs = ["yazilar", "hakkimda", "scriptler", "muzik", "iletisim"];
+      const validTabs = ["yazilar", "hakkimda", "scriptler", "iletisim"];
       const navButtons = Array.from(document.querySelectorAll("nav .nav-btn[data-tab]"));
       const brandLink = document.querySelector(".brand[data-tab]");
       const panels = Array.from(document.querySelectorAll(".panel"));
